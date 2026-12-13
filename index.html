@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>만에 하나 · 정원의 기사</title>
+<meta name="description" content="성경·교회 질문에 남들이 떠올리지 못한 답을 할수록, 정원의 기사가 더 큰 괴물을 쓰러뜨려요. 10문제 × 5권.">
+<meta property="og:title" content="만에 하나 · 정원의 기사">
+<meta property="og:description" content="희귀한 답일수록 더 큰 괴물을! 10문제 × 5권의 성경 퀘스트">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#7fc8f8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Jua&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="world" aria-hidden="true">
+  <div class="sky sky-0"></div>
+  <div class="sky sky-1"></div>
+  <div class="sky sky-2"></div>
+  <div class="sky sky-3"></div>
+  <div class="stars"></div>
+  <div id="garden"></div>
+  <div class="dusk"></div>
+  <canvas id="motes"></canvas>
+</div>
+
+<main id="app">
+  <!-- 시작 화면 -->
+  <section id="intro" class="screen">
+    <header class="title-block">
+      <p class="kicker">정원의 기사 · 성경 퀘스트</p>
+      <h1 class="title" aria-label="만에 하나"><span>만</span><span>에</span> <span>하</span><span>나</span></h1>
+      <p class="tagline">남들이 떠올리지 못한 답일수록<br>기사가 더 큰 괴물을 쓰러뜨려요</p>
+    </header>
+    <div class="intro-hero"><div class="intro-knight" id="intro-knight"></div></div>
+    <div class="card intro-card">
+      <ol class="bestiary" id="bestiary" aria-label="괴물 도감"></ol>
+      <p class="rules">질문마다 <b>30초</b> · 답은 하나만 · 목록에 없는 답이면 다시 입력할 수 있어요</p>
+      <h2 class="pick-label">퀘스트를 고르세요</h2>
+      <div class="sets" id="sets"></div>
+    </div>
+    <p class="foot">영감: <a href="https://krillion.io" target="_blank" rel="noopener">Krillion</a> · 성경 인용은 개역개정</p>
+  </section>
+
+  <!-- 게임 화면 -->
+  <section id="play" class="screen" hidden>
+    <header class="hud">
+      <button class="pod pod-quit" id="btn-quit" type="button" aria-label="그만하기"><span class="label">퀘스트</span><span class="val" id="hud-set">1권</span></button>
+      <div class="hud-mid"><div class="dots" id="dots"></div><div class="count" id="hud-count">질문 1 / 10</div></div>
+      <div class="pod pod-score"><span class="label">점수</span><span class="val" id="hud-score">0</span></div>
+    </header>
+    <div class="stage" id="stage">
+      <div class="rays" id="rays"></div>
+      <div class="meadow"></div>
+      <div class="knight-wrap" id="knight"></div>
+      <div class="lurker-wrap" id="lurker"></div>
+      <div class="monster-wrap" id="monster"></div>
+      <div class="bush-wrap" id="bush"></div>
+      <div class="fx" id="fx"></div>
+      <div class="banner" id="banner" hidden></div>
+    </div>
+    <form class="card prompt-card" id="form" autocomplete="off">
+      <div class="prompt-top"><span class="qnum" id="qnum">질문 1</span><span class="secs" id="secs">30</span></div>
+      <p class="prompt" id="prompt"></p>
+      <div class="timer"><div class="timer-fill" id="timer-fill"></div></div>
+      <div class="answer-row">
+        <input id="answer" type="text" maxlength="40" placeholder="답을 입력하세요" enterkeyhint="send" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="답">
+        <button type="submit" class="btn btn-attack" id="attack">⚔️ 공격</button>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section id="results" class="screen" hidden>
+    <div class="card result-card">
+      <p class="kicker" id="res-set"></p>
+      <div class="final"><span id="res-score">0</span><small>/ 1000</small></div>
+      <div class="band" id="res-band"></div>
+      <p class="verdict" id="res-verdict"></p>
+      <div class="emoji-row" id="res-emoji"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-again" type="button">다시 도전</button>
+        <button class="btn btn-ghost" id="btn-home" type="button">다른 퀘스트</button>
+      </div>
+    </div>
+    <div class="card log-card">
+      <h2>전투 기록 <small>문제를 누르면 모든 답이 보여요</small></h2>
+      <ol class="log" id="res-log"></ol>
+    </div>
+  </section>
+</main>
+
+<script src="questions.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
